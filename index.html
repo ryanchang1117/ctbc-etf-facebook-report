@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>中信ETF Facebook 聲量報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+button,[role="button"],select,summary{ min-height:2.25rem; }
+body{ padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eef1f5; --ink:#131e33; --muted:#5c687c; --line:#d9dee7;
+  --navy:#14294f; --red:#bc1f2e; --red-soft:#fdecec; --teal:#0d7a68; --teal-soft:#e6f4f1; --amber:#9a6b12; --amber-soft:#fdf3d7;
+  --bar:#14294f;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1320; --surface:#161e2f; --surface2:#1e293f; --ink:#e9edf4; --muted:#a3aec0; --line:#2c3850; --navy:#8fb0e8; --red:#ff7a85; --red-soft:#3a1f24; --teal:#4ec9b0; --teal-soft:#17332e; --amber:#e8c268; --amber-soft:#332b14; --bar:#7aa2e6; }
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+.hero{padding:36px 0 8px}
+.hero-date{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(30px,6vw,48px);line-height:1.15;margin:10px 0 14px;font-weight:900}
+.lede{font-size:18px;max-width:760px;color:var(--ink)}
+.lede strong{color:var(--red)}
+.note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:20px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:28px;line-height:1;font-family:"Noto Serif TC",serif}
+.kpi span{font-size:13px;color:var(--muted)}
+section{margin-top:38px}
+h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 18px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.chart-wrap{overflow:hidden}
+.bar-row{display:grid;grid-template-columns:150px 1fr 86px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
+.bar-row:last-of-type{border-bottom:0}
+.bar-row:hover .bar-name{text-decoration:underline}
+.bar-name{font-weight:700;font-size:14.5px}
+.bar-name small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.bar-track{height:22px;background:var(--surface2);border-radius:6px;position:relative}
+.bar-fill{height:100%;border-radius:6px;background:var(--bar)}
+.bar-fill.hot{background:var(--red)}
+.bar-fill.burst{background:#5b4bc4}
+@media(prefers-color-scheme:dark){.bar-fill.burst{background:#9a8cff}}
+.bar-val{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-left:162px;margin-right:98px;border-top:1px solid var(--line);padding-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0d1320;background:#e9edf4}}
+.etf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.etf{scroll-margin-top:16px}
+.etf.flash{outline:3px solid var(--amber);outline-offset:2px}
+.etf-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ticker{font-size:26px;font-weight:900;font-family:"Noto Serif TC",serif;line-height:1}
+.etf-name{color:var(--muted);font-size:14px;margin-top:4px}
+.badge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.b-neg{background:var(--red-soft);color:var(--red)} .b-pos{background:var(--teal-soft);color:var(--teal)} .b-mix{background:var(--amber-soft);color:var(--amber)} .b-none{background:var(--surface2);color:var(--muted)}
+.meter{height:8px;background:var(--surface2);border-radius:99px;margin:14px 0 6px;position:relative}
+.meter i{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--navy)}
+.meter-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.etf p{font-size:14.5px}
+.etf ul{margin:8px 0;padding-left:20px;font-size:14.5px}
+.quote{background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:14px;margin:10px 0}
+.quote span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.stats b{color:var(--ink);font-size:16px}
+.timeline{position:relative;margin-left:8px;padding-left:24px;border-left:2px solid var(--line)}
+.tl{position:relative;padding:0 0 20px}
+.tl::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--navy)}
+.tl.hot::before{border-color:var(--red)}
+.tl time{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.tl h3{margin:2px 0 4px;font-size:17px}
+.tl p{margin:0;font-size:14.5px;color:var(--ink)}
+.concerns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.concern h3{margin:0 0 6px;font-size:17px}
+.concern p{font-size:14.5px;margin:0}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-right:8px;vertical-align:2px}
+@media(prefers-color-scheme:dark){.num{color:#0d1320;background:#e9edf4}}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.insight h3{margin:0 0 8px;font-size:17px}
+.insight p{font-size:14.5px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .etf-grid,.concerns,.insights{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:104px 1fr 62px;gap:8px}
+  .axis{margin-left:112px;margin-right:70px}
+  .table-wrap{display:none}
+  .post-list{display:block}
+}
+@media(min-width:761px){.post-list{display:none}}
+.post-item{border-bottom:1px solid var(--line);padding:12px 0;font-size:14.5px}
+.post-item:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-date">FACEBOOK SENTIMENT REPORT · 2026/11/01 — 12/11 · 台北時間</div>
+  <h1>中信 ETF 在 Facebook 的聲量：<br>最熱的不是績效，是配息焦慮</h1>
+  <p class="lede">六檔中信 ETF 裡，<strong>00406A 主動中信台灣收益</strong>聲量壓倒性最高，<strong>009828 中信台日韓 PCB</strong> 在 11 月底三天內因溢價暴衝暴跌緊追在後。00955 日本商社則是唯一維持正向、長期持有敘事的一檔。其餘三檔聲量明顯小一個量級，而且幾乎都由「配息變了」觸發。</p>
+  <p class="note">讀法：本報告以公開可檢索的 Facebook 代表貼文為樣本，用讚數與留言數作為聲量代理指標，不等於 Facebook 全站總量。數字均來自樣本貼文本身，逐篇列在下方並附連結；查不到的就寫查不到，不推估全站聲量。本頁為聲量整理，不是投資建議。</p>
+</header>
+
+<div class="kpis" aria-label="重點數字">
+  <div class="kpi"><b>6 檔</b><span>追蹤中信 ETF<br>00406A・00955・009828・00891・00896・00954</span></div>
+  <div class="kpi"><b>17 篇</b><span>本期代表貼文<br>（有明確讚／留言數者）</span></div>
+  <div class="kpi"><b>16,019</b><span>樣本讚數合計<br>00406A 單檔就占 8,000</span></div>
+  <div class="kpi"><b>1,510+</b><span>樣本已知留言數<br>情緒以焦慮、失望為主</span></div>
+</div>
+
+<section>
+  <h2>聲量排行：00406A 一檔抵其他五檔</h2>
+  <p class="sub">樣本貼文讚數合計（2026/11/1–12/11，點列可跳到該檔明細）。00406A 的討論橫跨整個期間；009828 的 5,451 讚幾乎全集中在 11/24–11/26 三天，是典型的事件型爆量。</p>
+  <div class="card chart-wrap" role="img" aria-label="橫條圖：00406A 8000讚，009828 5451讚，00955 2010讚，00896 340讚，00891 218讚，00954 本期未檢出代表貼文">
+    <button class="bar-row" data-goto="etf-00406a"><span class="bar-name">00406A<small>主動中信台灣收益</small></span><span class="bar-track"><span class="bar-fill hot" style="display:block;width:100%"></span></span><span class="bar-val">8,000</span></button>
+    <button class="bar-row" data-goto="etf-009828"><span class="bar-name">009828<small>中信台日韓 PCB</small></span><span class="bar-track"><span class="bar-fill burst" style="display:block;width:68.1%"></span></span><span class="bar-val">5,451</span></button>
+    <button class="bar-row" data-goto="etf-00955"><span class="bar-name">00955<small>中信日本商社</small></span><span class="bar-track"><span class="bar-fill" style="display:block;width:25.1%"></span></span><span class="bar-val">2,010</span></button>
+    <button class="bar-row" data-goto="etf-00896"><span class="bar-name">00896<small>中信綠能及電動車</small></span><span class="bar-track"><span class="bar-fill" style="display:block;width:4.3%"></span></span><span class="bar-val">340</span></button>
+    <button class="bar-row" data-goto="etf-00891"><span class="bar-name">00891<small>中信關鍵半導體</small></span><span class="bar-track"><span class="bar-fill" style="display:block;width:2.7%"></span></span><span class="bar-val">218</span></button>
+    <button class="bar-row" data-goto="etf-00954"><span class="bar-name">00954<small>中信日本半導體</small></span><span class="bar-track"></span><span class="bar-val">未檢出</span></button>
+    <div class="axis"><span>0</span><span>2,000</span><span>4,000</span><span>6,000</span><span>8,000 讚</span></div>
+    <p style="font-size:13px;color:var(--muted);margin:14px 0 0">00954 並非沒有人討論：不敗教主陳重銘 10/1、10/28 兩篇買進 100 張的貼文各有 2,100、1,600 讚，但都落在本次期間之前；11/1 之後在公開索引中未再檢出高互動貼文。</p>
+  </div>
+</section>
+
+<section>
+  <h2>時間軸：聲量是被事件點燃的</h2>
+  <p class="sub">六檔的熱點沒有一個是常態討論，全都是除息公告、價格異常或配息縮水觸發。</p>
+  <div class="timeline">
+    <div class="tl"><time>11/05</time><h3>00955 在台股大跌日逆勢被點名</h3><p>阿格力貼文 1,900 讚、72 留言：台股跌 3.2% 那天日本商社全數上漲 1.57%–7.44%，留言轉向「資產配置的重要性」，是本期少見的正向討論。</p></div>
+    <div class="tl"><time>11/06 — 11/13</time><h3>00891 低量、謹慎</h3><p>11/6 社團截圖顯示單日跌 7.92% 至 28.02 元，24 則留言爭論越跌越買還是先觀望；11/13 股得大叔拆解配息 1.55 元中 94.19% 是資本利得，留言只有一句「大部分是資本利得，不會天天過年的」。</p></div>
+    <div class="tl hot"><time>11/12 — 11/22</time><h3>00406A 焦慮升溫</h3><p>11/12 有貼文算出掩護性買權部位下降後，00406A 跌幅達大盤 1.5–1.7 倍；11/17 數位時代問「殖利率 23% 背後藏什麼風險」（520 讚、150 留言）；11/20 破發迷因圖 1,000 讚、270 留言，網友互相報成本；11/22 專門討論「會不會下市」的影片 1,500 讚。</p></div>
+    <div class="tl hot"><time>11/24 — 11/26</time><h3>009828 溢價事件，三天爆量</h3><p>11/24 市價大漲 24.52% 至 7.82 元，陳重銘連發「溢價太高」警告（1,400 讚）；11/25 暴跌約 21%，他的追蹤文 1,500 讚、110 留言，當沖勒戒所的嘲諷文也有 1,100 讚、200 留言。話題核心不是 PCB 前景，而是「溢價怎麼看、追高的人怎麼辦」。</p></div>
+    <div class="tl"><time>12/01</time><h3>除息公告日：00896 失望、00955 平穩</h3><p>00896 預估配息從上期 1.45 元降到 0.3 元，兩篇圖卡合計 340 讚、88 留言，情緒明顯負面。同日 00955 公告配 1.1 元、年化約 6.78%（最後買進 12/15、除息 12/16），只有 110 讚，反應平穩。</p></div>
+    <div class="tl hot"><time>12/09</time><h3>00406A 成本試算文成為本期最熱貼文</h3><p>「工程師的存股致富之路」算出含息有效成本仍在 7.1 元左右，4,200 讚、140 留言，留言大量回報虧損 20%–45%。同期價格資訊：12/8 收 6.51 元、12/9 收 6.42 元。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>逐檔明細</h2>
+  <p class="sub">用議題篩選，或直接看每一檔的情緒位置、代表貼文與網友原話。</p>
+  <div class="filters" role="group" aria-label="議題篩選">
+    <button class="chip" data-filter="all" aria-pressed="true">全部 6 檔</button>
+    <button class="chip" data-filter="dividend" aria-pressed="false">配息焦慮</button>
+    <button class="chip" data-filter="premium" aria-pressed="false">溢價／波動</button>
+    <button class="chip" data-filter="longterm" aria-pressed="false">長期持有</button>
+  </div>
+
+  <div class="etf-grid">
+    <article class="card etf" id="etf-00406a" data-tags="dividend premium">
+      <div class="etf-head"><div><div class="ticker">00406A</div><div class="etf-name">主動中信台灣收益 · 月配 · 2026/6/11 掛牌，發行價 10 元</div></div><span class="badge b-neg">情緒：焦慮／負面</span></div>
+      <div class="meter"><i style="left:12%"></i></div><div class="meter-labels"><span>負面</span><span>混合</span><span>正向</span></div>
+      <p>聲量第一，話題卻幾乎不在「看好」，而在配息撐不撐得住。第五期仍配 0.138 元（12/2 除息、12/29 發放），第四、五期配息組成預估 100% 為賣出買權權利金；淨值 11/20 一度低至 5.86 元。規模約 1,392.8 億元、受益人約 58.1 萬（11/22 貼文數據），所以「會下市嗎」的答案是看規模門檻、目前遠高於門檻，但留言仍持續在問。</p>
+      <div class="quote">「風險就是賺了小小的配息，賠了大大的本金」「淨值跌太多已遠大於配息，我們散戶就別再買了！」<span>—— FB 留言彙整，見下方五大擔憂</span></div>
+      <div class="stats"><span><b>8,000</b> 樣本讚</span><span><b>900</b> 已知留言</span><span><b>5</b> 篇代表貼文</span></div>
+    </article>
+
+    <article class="card etf" id="etf-009828" data-tags="premium">
+      <div class="etf-head"><div><div class="ticker">009828</div><div class="etf-name">中信台日韓 PCB · 海外成分、無 10% 漲跌幅限制</div></div><span class="badge b-mix">情緒：驚嚇／混合偏負</span></div>
+      <div class="meter"><i style="left:30%"></i></div><div class="meter-labels"><span>負面</span><span>混合</span><span>正向</span></div>
+      <p>本期密度最高的事件：11/24 漲 24.52%、11/25 跌約 21%，三天五篇貼文合計 5,451 讚。陳重銘的溢價警告獲得感謝，也引來「大漲說早就買了、大跌說早就賣了」的事後諸葛質疑；社團留言則集中在溢價計算與停損決定。</p>
+      <div class="quote">「剛剛發現 溢價太高 溢價太高 溢價太高」／「想說怎麼漲這麼多，發現溢價超過 20%，雖然還是賠錢，先賣再說」<span>—— <a href="https://www.facebook.com/bubuypope/posts/pfbid037np3Msa7z8c4FeKbzDyQY9NVMhCCEAf3nVMTqckbvuqzuMXoqA1rYRknKa78an6nl">陳重銘 11/24 貼文</a>（1,400 讚、73 留言）及留言</span></div>
+      <div class="stats"><span><b>5,451</b> 樣本讚</span><span><b>422</b> 留言</span><span><b>3 天</b> 集中爆量</span></div>
+    </article>
+
+    <article class="card etf" id="etf-00955" data-tags="longterm dividend">
+      <div class="etf-head"><div><div class="ticker">00955</div><div class="etf-name">中信日本商社 · 五大商社＋豐田通商逾 73%</div></div><span class="badge b-pos">情緒：正向／長期持有</span></div>
+      <div class="meter"><i style="left:76%"></i></div><div class="meter-labels"><span>負面</span><span>混合</span><span>正向</span></div>
+      <p>敘事最一致的一檔：巴菲特／波克夏加碼五大商社、日圓升值、台股之外的防禦配置。12/4 市價 16.21 元、規模約 71.9 億元；本期預估配 1.1 元、年化約 6.78%，討論熱度遠低於 00949 的 13% 級配息，但持有者黏著度高。少數雜音是流動性——有投資人提醒量不大的 ETF 賣出要有耐心。</p>
+      <div class="quote">5–7 月下跌時加碼、回到 17 元附近獲利；11/5 台股大跌日留言強調「資產配置的重要性」。<span>—— <a href="https://www.facebook.com/lifeinvestment168/posts/pfbid02s4ZScdpovaAH2d2fWoiHXD4dpNbiMfpJ3B53fLsYA3o2qgrZ4Wamm95Zo93kSGfgl">阿格力 11/5 貼文</a>（1,900 讚、72 留言）；除息圖卡見 <a href="https://www.facebook.com/stevenhongisme/posts/pfbid0H6eKHh4Y1j5XDc2u8kesMiRKGxcNKXuJ321PEPrSAT2cPXwrfeKLyqysYWqt6upil">要不要來點稀飯套餐</a>（110 讚）</span></div>
+      <div class="stats"><span><b>2,010</b> 樣本讚</span><span><b>72+</b> 已知留言</span><span><b>+27.64%</b> 年報酬（12/4）</span></div>
+    </article>
+
+    <article class="card etf" id="etf-00896" data-tags="dividend">
+      <div class="etf-head"><div><div class="ticker">00896</div><div class="etf-name">中信綠能及電動車 · 季配 · 規模約 114 億元</div></div><span class="badge b-neg">情緒：失望／負面</span></div>
+      <div class="meter"><i style="left:20%"></i></div><div class="meter-labels"><span>負面</span><span>混合</span><span>正向</span></div>
+      <p>聲量全由 12/1 除息公告觸發：預估配息 0.3 元（12/1 收盤 23.90 元，單季殖利率約 1.26%），較上期實際 1.45 元大減 1.15 元，最後買進 12/15、除息 12/16、2027/1/13 發放。留言幾乎不討論綠能前景，只盯著配息數字。</p>
+      <div class="quote">「太恐怖了…剩 0.3！！」「忘記充電的電動車」／「上次還 1.45，這次只剩 0.3」「看來會有賣壓」<span>—— <a href="https://www.facebook.com/stevenhongisme/posts/pfbid02agfXn9kHiSFb5HDDiPf1kEXJdtrNMyiqB2WF1rNQyf9WT6NWtXXX4LP37rUknzrcl">稀飯套餐 12/1 貼文</a>（230 讚、51 留言）與 <a href="https://www.facebook.com/groups/2064023367118664/permalink/3394319487422372/">社團圖卡</a>（110 讚、37 留言）</span></div>
+      <div class="stats"><span><b>340</b> 樣本讚</span><span><b>88</b> 留言</span><span><b>-79%</b> 配息 vs 上期</span></div>
+    </article>
+
+    <article class="card etf" id="etf-00891" data-tags="dividend premium">
+      <div class="etf-head"><div><div class="ticker">00891</div><div class="etf-name">中信關鍵半導體 · 季配 · 台積電約 44%、聯發科約 12%</div></div><span class="badge b-mix">情緒：混合／謹慎</span></div>
+      <div class="meter"><i style="left:46%"></i></div><div class="meter-labels"><span>負面</span><span>混合</span><span>正向</span></div>
+      <p>聲量低且分散。11 月配息 1.55 元（11/17 除息、12/11 發放）年化看似約 19%，但組成中 94.19% 是已實現資本利得，討論立刻轉向「這種配息能不能重複」。價格大跌日的社團討論則是典型的逢低加碼 vs 等止跌之爭。官方粉專同日「雙象出擊」宣傳文只有 18 讚，顯示品牌貼文帶不動討論。</p>
+      <div class="quote">「大部分是資本利得，不會天天過年的」／「ETF 就是越跌越買啊！」「我的啟始點 一切又回到原點」<span>—— <a href="https://www.facebook.com/groups/2064023367118664/permalink/3365436136977374/">股得大叔圖卡</a>（100 讚）與 <a href="https://www.facebook.com/groups/3735576056571205/permalink/28601338889568244/">資料共享群 11/6 貼文</a>（100 讚、24 留言）</span></div>
+      <div class="stats"><span><b>218</b> 樣本讚</span><span><b>28</b> 留言</span><span><b>94.19%</b> 配息來自資本利得</span></div>
+    </article>
+
+    <article class="card etf" id="etf-00954" data-tags="longterm">
+      <div class="etf-head"><div><div class="ticker">00954</div><div class="etf-name">中信日本半導體 · 追蹤 NYSE FactSet 日本半導體指數</div></div><span class="badge b-none">本期：無訊號</span></div>
+      <div class="meter"><i style="left:50%"></i></div><div class="meter-labels"><span>負面</span><span>混合</span><span>正向</span></div>
+      <p>本期（11/1–12/11）公開索引中未檢出高互動的 00954 專屬貼文。最接近的是期間之前：陳重銘 10/28 貼出以 16.50 元買進 100 張（1,600 讚、61 留言，留言多問「明天還可以買嗎」），10/1 另一篇持股獲利文 2,100 讚。情緒偏正向，但熱度在 10 月，11 月後明顯退燒——把它列為「無訊號」比硬湊一篇更誠實。</p>
+      <div class="quote">「老師，00954 明天還可以買嗎」「請問這 FB 邀約是您本人嗎？」<span>—— <a href="https://www.facebook.com/bubuypope/posts/pfbid02L4Qnx85U5puK3MsE1YrqBUqSmaCLuapoz3VJBVRNfuoJ9CrzQrZdCXr1J2Dkk4z9l">陳重銘 10/28 貼文</a>（期間外，僅作對照）</span></div>
+      <div class="stats"><span><b>0</b> 本期樣本讚</span><span><b>13.72 元</b> 12/10 價格</span><span><b>10 月</b> 上次熱點</span></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>00406A 專題：網友的五大擔憂</h2>
+  <p class="sub">它是聲量核心，值得單獨拆。以下五點來自 2026/9–12/10 的 FB 討論彙整，頻率由高到低。</p>
+  <div class="concerns">
+    <div class="card concern"><h3><span class="num">1</span>配息是左手換右手</h3><p>出現頻率最高。配息 100% 來自賣出買權權利金、會扣淨值又不保證固定；今周刊 11/30 貼文（780 讚、200 留言）下最常被問的是「如果配息被砍，還剩多少現金流？」</p></div>
+    <div class="card concern"><h3><span class="num">2</span>破發約 40%、套牢盤大</h3><p>發行價 10 元、高點 10.68 元，11 月底約 5.7–5.98 元；含息 0.68 元後有效成本仍約 7.1 元。迷因圖與試算文的留言區成了成本回報區。</p></div>
+    <div class="card concern"><h3><span class="num">3</span>會不會下市、反分割？</h3><p>跌破 6 元後出現的第二層恐慌。專門影片的結論是下市看規模不看股價，以約 1,392.8 億元規模遠高於門檻，但提問沒有停過。</p></div>
+    <div class="card concern"><h3><span class="num">4</span>掩護性買權沒保護到</h3><p>11/12 的拆解指出買權部位大減後淨多頭曝險升至 99.23%，當天跌幅是大盤 1.67 倍；也有人比較不配息的 00407A 反彈較多，質疑月配的代價。</p></div>
+    <div class="card concern" style="grid-column:1/-1"><h3><span class="num">5</span>高殖利率是分母變小的假象</h3><p>配息一直是 0.138 元沒變，年化殖利率卻因股價從 9.65 元跌到 6 元區間而從約 18% 衝到 23%–25%。數位時代 11/17 貼文（520 讚、150 留言）留言正反兩派對撞：一派說 7 元以下是買點、現金流很香，一派說這是本金在賠。官方粉專 11/16 公告最後買進日時，留言也在問「配息可以撐多久」。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>代表貼文清單</h2>
+  <p class="sub">本期樣本中互動最高的貼文，讚／留言為檢索時數字。</p>
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>日期</th><th>貼文</th><th>ETF</th><th>讚</th><th>留言</th><th>情緒</th></tr></thead>
+      <tbody>
+        <tr><td>12/09</td><td>工程師的存股致富之路：00406A 成本試算</td><td>00406A</td><td>4,200</td><td>140</td><td>負面</td></tr>
+        <tr><td>11/05</td><td>阿格力：台股大跌日日本商社逆勢上漲</td><td>00955</td><td>1,900</td><td>72</td><td>正向</td></tr>
+        <tr><td>11/25</td><td><a href="https://www.facebook.com/bubuypope/posts/pfbid02BVJs48eN1Fe85LhLCxaXrCQh4B8KDrdKYnvT8JT3LbGE1bVZQU8Z2E7335cpR16jl">陳重銘：009828 溢價追蹤</a></td><td>009828</td><td>1,500</td><td>110</td><td>混合</td></tr>
+        <tr><td>11/22</td><td>阿特的金融投資筆記：00406A 會下市嗎（影片）</td><td>00406A</td><td>1,500</td><td>140</td><td>焦慮</td></tr>
+        <tr><td>11/24</td><td><a href="https://www.facebook.com/bubuypope/posts/pfbid037np3Msa7z8c4FeKbzDyQY9NVMhCCEAf3nVMTqckbvuqzuMXoqA1rYRknKa78an6nl">陳重銘：009828 溢價太高警告</a></td><td>009828</td><td>1,400</td><td>73</td><td>警告</td></tr>
+        <tr><td>11/26</td><td><a href="https://www.facebook.com/bubuypope/posts/pfbid028r5gKjSFb6kpEn45oipppgMPsQpY34Yf9QR3oqLigFMcrHbckyUbUaPmFFoRbnVpl">陳重銘：為何最近操作 009828</a></td><td>009828</td><td>1,400</td><td>27</td><td>混合</td></tr>
+        <tr><td>11/25</td><td><a href="https://www.facebook.com/groups/683211852652753/permalink/1972343577072901/">當沖勒戒所：009828 暴跌與教主嘲諷</a></td><td>009828</td><td>1,100</td><td>200</td><td>負面</td></tr>
+        <tr><td>11/20</td><td>00406A「小兔子上葉克膜」迷因圖（5.92 元）</td><td>00406A</td><td>1,000</td><td>270</td><td>負面</td></tr>
+        <tr><td>11/30</td><td>今周刊：月領 1 萬與配息可持續性之問</td><td>00406A</td><td>780</td><td>200</td><td>焦慮</td></tr>
+        <tr><td>11/17</td><td>數位時代：殖利率 23% 背後的風險</td><td>00406A</td><td>520</td><td>150</td><td>混合</td></tr>
+        <tr><td>12/01</td><td><a href="https://www.facebook.com/stevenhongisme/posts/pfbid02agfXn9kHiSFb5HDDiPf1kEXJdtrNMyiqB2WF1rNQyf9WT6NWtXXX4LP37rUknzrcl">稀飯套餐：00896 配息降至 0.3 元</a></td><td>00896</td><td>230</td><td>51</td><td>負面</td></tr>
+        <tr><td>12/01</td><td><a href="https://www.facebook.com/stevenhongisme/posts/pfbid0H6eKHh4Y1j5XDc2u8kesMiRKGxcNKXuJ321PEPrSAT2cPXwrfeKLyqysYWqt6upil">稀飯套餐：00955 配 1.1 元公告</a></td><td>00955</td><td>110</td><td>—</td><td>平穩</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card post-list">
+    <div class="post-item"><b>12/09 · 00406A · 4,200 讚</b><br>工程師的存股致富之路成本試算文，本期最熱，情緒負面。</div>
+    <div class="post-item"><b>11/05 · 00955 · 1,900 讚</b><br>阿格力：大跌日商社逆勢上漲，情緒正向。</div>
+    <div class="post-item"><b>11/24–11/26 · 009828 · 合計 4,300 讚</b><br>陳重銘三篇溢價系列，混合情緒；另當沖勒戒所嘲諷文 1,100 讚、200 留言。</div>
+    <div class="post-item"><b>11/20–11/30 · 00406A · 合計 3,280 讚</b><br>迷因圖 1,000 讚、下市討論影片 1,500 讚、今周刊 780 讚，皆為焦慮／負面。</div>
+    <div class="post-item"><b>12/01 · 00896 · 230 讚</b><br><a href="https://www.facebook.com/stevenhongisme/posts/pfbid02agfXn9kHiSFb5HDDiPf1kEXJdtrNMyiqB2WF1rNQyf9WT6NWtXXX4LP37rUknzrcl">配息降至 0.3 元圖卡</a>，留言失望。</div>
+  </div>
+</section>
+
+<section>
+  <h2>三個跨檔結論</h2>
+  <div class="insights">
+    <div class="card insight"><h3>配息一變，聲量就來</h3><p>00896 配息大減、00891 配息來源被拆解、00406A 配息可持續性被質疑、00955 配息公告——本期四個熱點有四個都和配息有關。FB 散戶對中信 ETF 的注意力，本質上是現金流注意力。</p></div>
+    <div class="card insight"><h3>高殖利率同時招來買盤與罵聲</h3><p>00406A 年化 23%+ 與 00891 年化約 19% 都呈現同一種分裂：標題用殖利率吸引點擊，留言區立刻拆來源、算本金。殖利率越高，質疑聲量越大。</p></div>
+    <div class="card insight"><h3>只有 00955 有「持有敘事」</h3><p>其他五檔的討論都是事件反應（跌、溢價、配息縮水），只有 00955 形成巴菲特＋商社＋防禦配置的穩定敘事與持有者社群。這也是它聲量不高、情緒卻唯一正向的原因。</p></div>
+  </div>
+  <p class="sub" style="margin-top:16px">對照其他平台：公開搜尋中 X 上幾乎檢索不到 00406A 的原始討論，PTT 在 12/7 台股重挫後出現「追高殺低」的新批評，與 FB 的五大擔憂方向一致，沒有相反聲音。</p>
+</section>
+
+<footer>
+  <p><b>方法與限制</b>：期間 2026/11/1–12/11。資料來自先前逐檔 Facebook 檢索彙整（00955、00406A）與本次公開網頁檢索到的 Facebook 貼文（009828、00891、00896、00954），讚／留言為各貼文檢索時顯示數字，合計僅計算有明確數字者。Facebook 公開索引不完整，未檢出不等於平台上不存在；本報告不推估全站總聲量。價格與配息資料另見 <a href="https://www.managertoday.com.tw/articles/view/73122">《經理人》00406A 整理</a>。本頁僅為社群聲量整理，不構成投資建議。</p>
+  <p>中信 ETF Facebook 聲量報告 · 彙整日期 2026/12/11</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.etf');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        if(f==='all'||card.getAttribute('data-tags').indexOf(f)>-1){card.classList.remove('hidden');}
+        else{card.classList.add('hidden');}
+      });
+    });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-goto'));
+      if(!el)return;
+      cards.forEach(function(c){c.classList.remove('hidden');});
+      chips.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-filter')==='all'?'true':'false');});
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+      el.classList.add('flash');
+      setTimeout(function(){el.classList.remove('flash');},1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
